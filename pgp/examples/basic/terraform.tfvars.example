@@ -1,0 +1,21 @@
+aws_region  = "us-east-2"
+bucket_name = "your-company-pgp-pipeline"
+
+tag_map = {
+  Project = "pgp-pipeline"
+  Owner   = "your-team"
+}
+
+sftp_username            = "pgp-user"
+sftp_user_ssh_public_key = "ssh-ed25519 AAAA... you@yourlaptop"
+
+# The Lambda needs to reach Vault, which has no public endpoint, so it
+# runs inside your VPC. These subnets must already route to Vault AND to
+# S3/Secrets Manager/STS/Transfer/CloudWatch Logs (NAT gateway or VPC
+# endpoints) -- this module doesn't create that routing for you.
+vpc_id            = "vpc-0123456789abcdef0"
+lambda_subnet_ids = ["subnet-0123456789abcdef0", "subnet-0fedcba9876543210"]
+
+vault_addr          = "https://vault.internal.example.com:8200"
+vault_aws_auth_role  = "pgp-pipeline-lambda"
+vault_pgp_key_path   = "pgp-pipeline/decrypt-key"

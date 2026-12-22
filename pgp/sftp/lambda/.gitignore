@@ -1,0 +1,7 @@
+# build_lambda.sh vendors dependencies into this directory so archive_file
+# can zip them alongside the handler. Keep the handler + manifest tracked,
+# ignore everything build.sh drops in here.
+*
+!.gitignore
+!pgp_workflow.py
+!requirements.txt

@@ -1,3 +1,3 @@
 SSM - terraform files to create ec2 and SSM and run ansible playbooks from github
 
-pgp - work in progress for encrypt / decrypt of files into sftp pgp encrypt as they come; store in bucket as pgp files; then on the way out decrypt
+pgp - reusable Terraform module: SFTP server (AWS Transfer Family) where files dropped in `/inbound` are PGP-encrypted for storage and files requested via `/requests` are decrypted into `/outbound`. The PGP private key is fetched from Vault at runtime (Vault's AWS auth method) rather than stored in AWS. See `pgp/README.md`.
